@@ -8,3 +8,16 @@ Bibliothèques : rien
 Exécutables : une fonction vide
 
 Il va peut être falloir passer un peu plus de temps sur le projet ? Pourquoi en monôme ?
+
+02/12/2026
+
+J'aime bien vos commentaires de push ...
+
+Uniquement des sources : OK, il faut utiliser make fclean pour virer les exécutables après un clean
+Hiérarchie répertoires : passable, si vous avez plus d'un source pour une bibliothèque ou un exécutable ça va être le fouilli
+Makefile : mieux un makefile principal et deux annexes mais c'est pas encore suffisant (voir ci-dessus), une seule bibliothèque avec les IPC et le réseau en bazar dedans, c'est une hérésie (et oui le prof râle, cf commentaires dans le makefile des bibliothèques).
+Exercices 3.1 : 3.1.1 au putain près c'est plutôt bien, 3.1.2 relisez le sujet il n'est pas demandé d'utiliser nc -l mais le serveur FTP local
+Bibliothèques : rien
+Exécutables : une fonction vide
+
+Bon au moins les exercices sont abordés. Pour le reste c'est perfectible (arborescence et makefile) et vide (code).
