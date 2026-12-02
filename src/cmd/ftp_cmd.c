@@ -1,4 +1,4 @@
-#include "../include/ftp.h"
+#include "ftp.h"
 
 int main(void) {
     /* dès que jarrive à 3.3 */

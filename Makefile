@@ -1,36 +1,18 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -Iinclude
+# Makefile racine, hiérarchie comme demandé (le global était moche ok)
+# (la flemme de faire des dépendances croisées entre les deux, make all marche dans l'ordre)
 
-all: directories bin/actsrv bin/ftpcd symlinks
-
-directories:
+all:
 	mkdir -p obj bin lib
-
-# Ma biblio encore vide lol
-lib/libcomlib.a: obj/comlib.o obj/scklib.o
-	ar rcs $@ $^
-
-# Executable du serveur d'actions
-bin/actsrv: obj/actsrv.o lib/libcomlib.a
-	$(CC) $(CFLAGS) -o $@ $< -Llib -lcomlib
-
-# Executable generique du client
-bin/ftpcd: obj/ftp_cmd.o lib/libcomlib.a
-	$(CC) $(CFLAGS) -o $@ $< -Llib -lcomlib
-
-symlinks: bin/ftpcd
-	ln -sf ftpcd bin/ftpls
-	ln -sf ftpcd bin/ftpcat
-
-obj/%.o: src/%.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(MAKE) -C src/biblio
+	$(MAKE) -C src/cmd
 
 clean:
-	rm -rf obj/*.o
+	$(MAKE) -C src/biblio clean
+	$(MAKE) -C src/cmd clean
 
 fclean: clean
-	rm -rf bin/* lib/*
+	rm -rf obj bin lib
 
 re: fclean all
 
-.PHONY: all directories symlinks clean fclean re
+.PHONY: all clean fclean re
