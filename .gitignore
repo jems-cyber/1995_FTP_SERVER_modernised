@@ -3,3 +3,5 @@ obj/
 lib/
 *.o
 *.a
+.ftpenv/
+.ftp_test/
